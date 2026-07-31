@@ -1,0 +1,12 @@
+nav{
+    background-color: blueviolet;
+    color: aliceblue;
+    width: 100vw;
+    position: sticky;
+    top:0
+
+}
+body{
+    height: 100vh;
+    margin:0;
+}
