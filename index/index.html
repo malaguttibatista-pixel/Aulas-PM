@@ -7,28 +7,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        /* Estilização moderna e alinhamento visual */
+        /* Identidade Visual: Assistente de Programação IA (Tema Dark/Code) */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            max-width: 600px;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            max-width: 700px;
             margin: 40px auto;
             padding: 20px;
         }
 
         h1 {
             text-align: center;
-            color: #2c3e50;
-            text-transform: capitalize;
+            color: #58a6ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
             margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 2px dashed #21262d;
+            padding-bottom: 15px;
         }
 
         #meu-form {
-            background: #ffffff;
+            background: #161b22;
             padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
             margin-bottom: 30px;
         }
 
@@ -39,54 +44,83 @@
         label {
             display: block;
             margin-bottom: 8px;
-            font-weight: 600;
-            color: #4a5568;
+            font-weight: 500;
+            color: #8b949e;
+            font-size: 14px;
         }
 
         input[type="email"], textarea {
             width: 100%;
             padding: 12px;
-            border: 1px solid #cbd5e0;
-            border-radius: 6px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
             box-sizing: border-box;
-            font-size: 16px;
-            transition: border-color 0.2s;
+            font-size: 14px;
+            color: #f0f6fc;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        input[type="email"]:focus, textarea :focus {
-            border-color: #3182ce;
+        input[type="email"]:focus, textarea:focus {
+            border-color: #1f6feb;
             outline: none;
+            box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.3);
         }
 
         textarea {
-            height: 120px;
+            height: 140px;
             resize: vertical;
         }
 
         button {
             width: 100%;
-            background-color: #3182ce;
-            color: white;
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
+            background-color: #238636;
+            color: #ffffff;
+            padding: 14px;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            border-radius: 8px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.2s, transform 0.1s;
         }
 
         button:hover {
-            background-color: #2b6cb0;
+            background-color: #2ea043;
+        }
+
+        button:active {
+            transform: scale(0.98);
         }
 
         #texto-post {
-            background: #ffffff;
+            background: #161b22;
             padding: 20px;
-            border-left: 5px solid #3182ce;
-            border-radius: 4px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #8a2be2;
+            border-radius: 8px;
+            border-top: 1px solid #30363d;
+            border-right: 1px solid #30363d;
+            border-bottom: 1px solid #30363d;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
             line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Estilização para o Markdown que a IA retorna */
+        #texto-post pre, #texto-post code {
+            background-color: #0d1117;
+            color: #ff7b72;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        #texto-post pre {
+            padding: 15px;
+            overflow-x: auto;
+            border: 1px solid #30363d;
         }
     </style>
 </head>
