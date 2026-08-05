@@ -14,6 +14,11 @@
         /* Importação de fonte moderna e amigável */
         @import url('https://googleapis.com');
 
+        /* Inicializa a variável CSS com a frase padrão */
+        :root {
+            --balao-texto: "Code with me!";
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #0b0f19;
@@ -26,10 +31,11 @@
             padding: 20px;
             position: relative;
         }
+
         /* Título aumentado, centralizado e com degradê moderno */
         h1 {
             text-align: center;
-            font-size: 42px; /* Título aumentado substancialmente */
+            font-size: 42px;
             font-weight: 800;
             background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
             -webkit-background-clip: text;
@@ -48,23 +54,23 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             margin-bottom: 40px;
-            position: relative; /* Base para o posicionamento do mascote */
+            position: relative;
         }
 
-        /* 🤖 CRIAÇÃO DO MASCOTE NA LATERAL VIA CSS (Sem alterar o HTML) */
+        /* 🤖 CRIAÇÃO DO MASCOTE NA LATERAL VIA CSS */
         #meu-form::before {
             content: "🤖";
             position: absolute;
             font-size: 55px;
-            right: -80px; /* Joga o mascote para a lateral direita */
+            right: -80px;
             top: 20px;
             animation: flutuar 3s ease-in-out infinite;
             filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4));
         }
 
-        /* Balão de fala do Mascote convidando o usuário */
+        /* Balão de fala do Mascote - LENDO A VARIÁVEL DINÂMICA */
         #meu-form::after {
-            content: "Code with me!";
+            content: var(--balao-texto);
             position: absolute;
             right: -130px;
             top: -25px;
@@ -78,6 +84,7 @@
             box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
             animation: flutuar 3s ease-in-out infinite;
             animation-delay: 0.2s;
+            white-space: nowrap;
         }
 
         /* Animação suave para dar vida ao mascote */
@@ -181,7 +188,7 @@
             margin: 15px 0;
         }
 
-        /* Responsividade para telas menores esconderem o mascote sem quebrar o layout */
+        /* Responsividade para telas menores */
         @media (max-width: 850px) {
             body { max-width: 500px; margin: 30px auto; }
             #meu-form::before, #meu-form::after { display: none; }
@@ -192,7 +199,7 @@
 
 <body>
 
-    <h1>titulo</h1>
+    <h1>Help Devoloper</h1> 
 
     <form id="meu-form">
         <div>
@@ -208,6 +215,7 @@
 
     <p id="texto-post">Bem vindo ao meu blog</p>
 
+    <!-- SCRIPT ORIGINAL (NÃO MODIFICADO) -->
     <script>
         const form = document.getElementById('meu-form');
         const textoPost = document.getElementById('texto-post');
@@ -233,6 +241,35 @@
             // Substitui o texto pela resposta da IA!
             textoPost.innerHTML = marked.parse(text);
         });
+    </script>
+
+    <!-- GERADOR AUTOMÁTICO DE FRASES DE IA -->
+    <script>
+        // Bancos de palavras temáticas para criar combinações infinitas
+        const verbos = ["Otimizando", "Analisando", "Refatorando", "Lendo", "Destruindo", "Compilando", "Ajustando"];
+        const objetos = ["suas funções...", "sua sintaxe...", "seus bugs...", "seus scripts...", "suas ideias...", "seus códigos..."];
+        const estaticas = ["Mande um salve!", "Pronto para codar?", "Status: 100% online", "Alguém disse Bug?", "Diga olá para a IA!"];
+
+        function gerarFraseAleatoria() {
+            let fraseFinal;
+            
+            // 50% de chance de gerar uma frase de ação gerada na hora, ou uma frase estática legal
+            if (Math.random() > 0.5) {
+                const v = verbos[Math.floor(Math.random() * verbos.length)];
+                const o = objetos[Math.floor(Math.random() * objetos.length)];
+                fraseFinal = `"${v} ${o}"`;
+            } else {
+                const e = estaticas[Math.floor(Math.random() * estaticas.length)];
+                fraseFinal = `"${e}"`;
+            }
+            
+            // Aplica a frase gerada na variável CSS
+            document.documentElement.style.setProperty('--balao-texto', fraseFinal);
+        }
+
+        // Executa uma vez no início e depois muda a cada 4 segundos
+        gerarFraseAleatoria();
+        setInterval(gerarFraseAleatoria, 4000);
     </script>
 </body>
 
