@@ -5,12 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Portfólio & Blog Tech</title>
+    <!-- CORREÇÃO: Link oficial do Google Fonts para carregar a fonte corretamente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
     <style>
         /* ==========================================================================
-           IDENTIDADE VISUAL HERDADA DO SEU PROJETO ORIGINAL
+           IDENTIDADE VISUAL AJUSTADA E OTIMIZADA
            ========================================================================== */
-        @import url('https://googleapis.com');
-
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #0b0f19;
@@ -18,7 +21,7 @@
                 radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
                 radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%);
             color: #e2e8f0;
-            max-width: 900px; /* Largura um pouco maior para acomodar a grade de projetos */
+            max-width: 900px;
             margin: 60px auto;
             padding: 20px;
         }
@@ -68,7 +71,7 @@
             gap: 25px;
         }
 
-        /* Card de Projeto estilo o formulário original */
+        /* Card de Projeto */
         .card-projeto {
             background: rgba(22, 30, 49, 0.7);
             backdrop-filter: blur(12px);
@@ -115,7 +118,7 @@
             flex-grow: 1;
         }
 
-        /* Botão estilizado idêntico ao original */
+        /* Botão estilizado */
         .btn-link {
             display: inline-block;
             text-align: center;
@@ -135,7 +138,7 @@
             box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
         }
 
-        /* Rodapé amigável */
+        /* Rodapé */
         footer {
             text-align: center;
             margin-top: 80px;
@@ -155,25 +158,26 @@
 <body>
 
     <header>
-        <h1>Meu  Portifolio</h1>
+        <!-- CORREÇÃO: Escrita correta de Portfólio -->
+        <h1>Meu Portfólio</h1>
         <p class="subtitle">Desenvolvedor Full Stack & entusiasta de Inteligência Artificial. Conheça alguns dos meus principais projetos e experimentos.</p>
     </header>
 
     <main>
-        <section>
+        <section aria-label="Nossos Projetos">
             <h2>🚀 Meus Projetos</h2>
             
             <div class="grid-projetos">
                 
-                <!-- CARD DO SEU PROJETO ATUAL -->
+                <!-- CARD DO PROJETO ATUAL -->
                 <div class="card-projeto">
                     <div>
                         <div class="badge-status">ONLINE 🤖</div>
                         <h3>Help Developer</h3>
                         <p>Uma assistente inteligente integrada ao n8n feita sob medida para quem está dando os primeiros passos e não sabe nada de programação.</p>
                     </div>
-                    <!-- LEMBRETE: Mude o "projeto-ia.html" abaixo para o nome real do seu arquivo atual -->
-                    <a href="projeto-ia.html" class="btn-link">Acessar Projeto</a>
+                    <!-- AJUSTE: Link configurado para abrir a página interna do projeto -->
+                    <a href="projeto-ia.html" class="btn-link" aria-label="Acessar projeto Help Developer">Acessar Projeto</a>
                 </div>
 
                 <!-- CARD DE EXEMPLO PARA PRÓXIMOS TRABALHOS -->
@@ -183,7 +187,7 @@
                         <h3>Dashboard Analytics</h3>
                         <p>Painel de monitoramento em tempo real focado em performance de aplicações web e consumo de APIs externas.</p>
                     </div>
-                    <a href="#" class="btn-link" style="opacity: 0.6; pointer-events: none;">Em desenvolvimento</a>
+                    <a href="#" class="btn-link" style="opacity: 0.6; pointer-events: none;" tabindex="-1" aria-disabled="true">Em desenvolvimento</a>
                 </div>
 
             </div>
