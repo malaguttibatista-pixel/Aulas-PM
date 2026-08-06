@@ -24,6 +24,41 @@
             max-width: 900px;
             margin: 60px auto;
             padding: 20px;
+            padding-top: 130px;
+        }
+
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            background: rgba(11, 15, 25, 0.94);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand {
+            color: #e2e8f0;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .top-nav .btn-link {
+            padding: 12px 24px;
         }
 
         /* Header / Apresentação */
@@ -168,12 +203,17 @@
 
 <body>
 
-    <nav class="top-nav" aria-label="Navegação principal">
-        <a href="projeto-ia.html" class="btn-link">Abrir Assistente IA</a>
-    </nav>
+    <header class="fixed-header">
+        <div class="brand">Meu Portfólio</div>
+        <nav class="top-nav" aria-label="Navegação principal">
+            <a href="index.html" class="btn-link active">Home</a>
+            <a href="projeto-ia.html" class="btn-link">Assistente IA</a>
+        </nav>
+    </header>
 
-    <header>
-        <!-- CORREÇÃO: Escrita correta de Portfólio -->
+    <section aria-label="Introdução do Portfólio">
+        <header>
+            <!-- CORREÇÃO: Escrita correta de Portfólio -->
         <h1>Meu Portfólio</h1>
         <p class="subtitle">Desenvolvedor Full Stack & entusiasta de Inteligência Artificial. Conheça alguns dos meus principais projetos e experimentos.</p>
     </header>
@@ -211,11 +251,8 @@
 
     <footer>
         <p>&copy; 2026 - Desenvolvido com 💜 por Você.</p>
+        <p><a href="projeto-ia.html" class="btn-link" style="margin-top:12px; display:inline-block;">Ir para Assistente IA</a></p>
     </footer>
 
-
-
-
-    
 </body>
 </html>
