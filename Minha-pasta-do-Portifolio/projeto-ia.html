@@ -334,17 +334,24 @@
                     body: JSON.stringify({
                         email: document.getElementById('email').value,
                         message: document.getElementById('message').value
-                    })
+                    }),
+                    mode: 'cors'
                 });
 
                 const text = await response.text();
                 const renderMarkdown = (markdown) => window.marked ? marked.parse(markdown) : markdown;
 
-                // CORREÇÃO: Agora a biblioteca marked funciona perfeitamente para renderizar HTML/Markdown
+                if (!response.ok) {
+                    console.error('Webhook response error:', response.status, response.statusText, text);
+                    textoPost.innerHTML = `❌ O webhook respondeu com status ${response.status}: ${response.statusText}`;
+                    return;
+                }
+
                 textoPost.innerHTML = renderMarkdown(text);
                 
             } catch (error) {
-                textoPost.innerHTML = "❌ Ocorreu um erro ao conectar com a assistente de IA. Tente novamente mais tarde.";
+                console.error('Erro no fetch do webhook:', error);
+                textoPost.innerHTML = `❌ Falha ao conectar ao webhook: ${error.message}`;
             }
         });
     </script>
